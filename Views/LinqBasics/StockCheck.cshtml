@@ -1,0 +1,39 @@
+@model StockCheckDto
+@{
+    ViewData["Title"] = "Stock Check";
+}
+
+<h1>4.7 — <code>Any</code> / <code>All</code></h1>
+<p class="muted">Two scalar queries — each compiles to a <code>SELECT CASE WHEN EXISTS(...)</code> in SQL.</p>
+
+<div class="kpi-grid">
+    <div class="kpi-card">
+        <h3>Any product out of stock?</h3>
+        <div class="value">
+            @if (Model.AnyOutOfStock)
+            {
+                <span class="badge badge-red">Yes</span>
+            }
+            else
+            {
+                <span class="badge badge-green">No</span>
+            }
+        </div>
+        <p class="muted"><code>db.Products.AnyAsync(p =&gt; p.UnitsInStock == 0)</code></p>
+    </div>
+
+    <div class="kpi-card">
+        <h3>All products in stock?</h3>
+        <div class="value">
+            @if (Model.AllInStock)
+            {
+                <span class="badge badge-green">Yes</span>
+            }
+            else
+            {
+                <span class="badge badge-red">No</span>
+            }
+        </div>
+        <p class="muted"><code>db.Products.AllAsync(p =&gt; (p.UnitsInStock ?? 0) &gt; 0)</code></p>
+    </div>
+</div>

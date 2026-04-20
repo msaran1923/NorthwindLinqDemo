@@ -1,0 +1,39 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<h1>🎓 Northwind LINQ Demo</h1>
+<p class="muted">A companion project for the CENG 382 lecture "LINQ Fundamentals with Northwind &amp; EF Core."</p>
+
+<h2>How this project is organized</h2>
+<p>Every tutorial part has a matching controller. Click a link in the sidebar to run that example; each action
+runs its LINQ query against SQL Server Express, then either renders an HTML view or returns JSON directly.</p>
+
+<div class="kpi-grid">
+    <div class="kpi-card"><h3>Part 4</h3><div class="value">8</div><span class="muted">core operators</span></div>
+    <div class="kpi-card"><h3>Part 5</h3><div class="value">4</div><span class="muted">join patterns</span></div>
+    <div class="kpi-card"><h3>Part 6</h3><div class="value">3</div><span class="muted">sales aggregations</span></div>
+    <div class="kpi-card"><h3>Part 10</h3><div class="value">11</div><span class="muted">exercises</span></div>
+    <div class="kpi-card"><h3>Part 11</h3><div class="value">11</div><span class="muted">real-world patterns</span></div>
+</div>
+
+<h2>Watching the generated SQL</h2>
+<p>Run the project from a terminal (<code>dotnet run</code>). Every LINQ query prints the SQL it generates
+to stdout — ideal for showing the class exactly what EF Core translated a LINQ expression into.</p>
+
+<h2>Database</h2>
+<p>The project connects to an existing <strong>Northwind</strong> database on your local
+<code>SQL Server Express</code> instance. If you haven't installed Northwind yet, run
+Microsoft's <code>instnwnd.sql</code> script once against your SQL Server and the queries
+below will work immediately against the standard Microsoft sample data (8 categories,
+29 suppliers, 77 products, 91 customers, 830 orders, ...).</p>
+
+<h2>Key endpoints</h2>
+<ul>
+    <li><a asp-controller="Products" asp-action="Dashboard">/Products/Dashboard</a> — 5 KPIs in one ViewModel</li>
+    <li><a asp-controller="Products" asp-action="Search">/Products/Search</a> — dynamic filters with composed <code>IQueryable</code></li>
+    <li><a asp-controller="Products" asp-action="List">/Products/List</a> — sortable table with query-string sort key</li>
+    <li><a asp-controller="Products" asp-action="Page">/Products/Page</a> — pagination with total count</li>
+    <li><a asp-controller="Products" asp-action="MonthlyRevenue">/Products/MonthlyRevenue</a> — time-series grouping</li>
+    <li><a asp-controller="Exercises" asp-action="Index">/Exercises</a> — every Part 10 sample solution</li>
+</ul>

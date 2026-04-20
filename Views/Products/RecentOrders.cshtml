@@ -1,0 +1,54 @@
+@model IEnumerable<RecentOrderViewModel>
+@{
+    ViewData["Title"] = "Recent Orders";
+    var days = (int)(ViewBag.Days ?? 365);
+    var count = (int)(ViewBag.Count ?? 0);
+}
+
+<h1>11.7 — Date range filtering</h1>
+<p class="muted">
+    Seed data is from 1996-1998, so the default window is 365 days.
+    Use <code>?days=30</code> in the URL to narrow — or <code>?days=20000</code> to see everything.
+</p>
+
+<div class="form-card">
+    <form method="get" asp-action="RecentOrders">
+        <div class="form-row">
+            <div class="form-field">
+                <label>Window (days)</label>
+                <input type="number" name="days" value="@days" min="1" />
+            </div>
+            <div class="form-field">
+                <label>&nbsp;</label>
+                <button type="submit">Apply</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<p class="muted">@count order(s) returned.</p>
+
+@if (count == 0)
+{
+    <p>
+        <em>None — try increasing the window (the seed data is historical).</em>
+        <a asp-action="RecentOrders" asp-route-days="20000">Show all orders</a>
+    </p>
+}
+else
+{
+    <table>
+        <thead><tr><th>Order #</th><th>Date</th><th>Customer</th><th>Total</th></tr></thead>
+        <tbody>
+            @foreach (var o in Model)
+            {
+                <tr>
+                    <td>@o.OrderId</td>
+                    <td>@(o.OrderDate?.ToString("yyyy-MM-dd") ?? "—")</td>
+                    <td>@o.Customer</td>
+                    <td>@o.Total.ToString("C2")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

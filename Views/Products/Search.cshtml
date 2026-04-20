@@ -1,0 +1,73 @@
+@model IEnumerable<Product>
+@{
+    ViewData["Title"] = "Product Search";
+    var categories = ViewBag.Categories as List<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem>
+                     ?? new List<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem>();
+
+    var filterName        = (string)(ViewData["FilterName"] ?? "");
+    var filterCategoryId  = (string)(ViewData["FilterCategoryId"] ?? "");
+    var filterMinPrice    = (string)(ViewData["FilterMinPrice"] ?? "");
+    var filterInStockOnly = (bool)(ViewData["FilterInStockOnly"] ?? false);
+}
+
+<h1>11.1 — Dynamic / optional filters</h1>
+<p class="muted">Compose <code>.Where()</code> calls conditionally on <code>IQueryable</code>. Unused filters are skipped, AND-ed into a single SQL <code>WHERE</code>.</p>
+
+<div class="form-card">
+    <form method="get" asp-action="Search">
+        <div class="form-row">
+            <div class="form-field">
+                <label>Name contains</label>
+                <input type="text" name="name" value="@filterName" placeholder="e.g. tea" />
+            </div>
+            <div class="form-field">
+                <label>Category</label>
+                <select name="categoryId">
+                    <option value="">(any)</option>
+                    @foreach (var c in categories)
+                    {
+                        var selected = filterCategoryId == c.Value;
+                        <option value="@c.Value" selected="@selected">@c.Text</option>
+                    }
+                </select>
+            </div>
+            <div class="form-field">
+                <label>Min price</label>
+                <input type="number" step="0.01" name="minPrice" value="@filterMinPrice" />
+            </div>
+            <div class="form-field">
+                <label>&nbsp;</label>
+                <label style="font-weight:normal">
+                    <input type="checkbox" name="inStockOnly" value="true" @(filterInStockOnly ? "checked" : "") />
+                    In stock only
+                </label>
+            </div>
+            <div class="form-field">
+                <label>&nbsp;</label>
+                <button type="submit">Search</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<p class="muted">@Model.Count() result(s)</p>
+
+@if (Model.Any())
+{
+    <table>
+        <thead>
+            <tr><th>Name</th><th>Category</th><th>Price</th><th>Stock</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model)
+            {
+                <tr>
+                    <td><a asp-action="Details" asp-route-id="@p.ProductId">@p.ProductName</a></td>
+                    <td>@(p.Category?.CategoryName ?? "—")</td>
+                    <td>@(p.UnitPrice?.ToString("C2") ?? "—")</td>
+                    <td>@p.UnitsInStock</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

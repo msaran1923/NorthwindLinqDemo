@@ -1,0 +1,70 @@
+@model IEnumerable<Product>
+@{
+    ViewData["Title"] = "Products";
+    var page = ViewData["Page"] as int?;
+}
+
+<h1>Products @(page is not null ? $"— Page {page}" : "")</h1>
+<p class="muted">@Model.Count() row(s) returned.</p>
+
+@if (!Model.Any())
+{
+    <p><em>No products matched.</em></p>
+}
+else
+{
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Unit Price</th>
+                <th>Stock</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model)
+            {
+                <tr>
+                    <td>@p.ProductId</td>
+                    <td><a asp-controller="Products" asp-action="Details" asp-route-id="@p.ProductId">@p.ProductName</a></td>
+                    <td>@(p.Category?.CategoryName ?? "—")</td>
+                    <td>@(p.UnitPrice?.ToString("C2") ?? "—")</td>
+                    <td>@(p.UnitsInStock?.ToString() ?? "—")</td>
+                    <td>
+                        @if (p.Discontinued)
+                        {
+                            <span class="badge badge-red">Discontinued</span>
+                        }
+                        else if ((p.UnitsInStock ?? 0) == 0)
+                        {
+                            <span class="badge badge-red">Out of stock</span>
+                        }
+                        else
+                        {
+                            <span class="badge badge-green">Available</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@if (page is not null)
+{
+    <div class="pager">
+        @if (page > 1)
+        {
+            <a asp-action="Page" asp-route-page="@(page - 1)">« Previous</a>
+        }
+        else
+        {
+            <span class="disabled">« Previous</span>
+        }
+        <span class="current">Page @(page)</span>
+        <a asp-action="Page" asp-route-page="@(page + 1)">Next »</a>
+    </div>
+}

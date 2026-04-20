@@ -1,0 +1,28 @@
+@model IEnumerable<TopProductDto>
+@{
+    ViewData["Title"] = "Top 5 Products by Revenue";
+}
+
+<h1>6.1 — Top 5 Products by Revenue</h1>
+<p class="muted">Grouped across all <code>Order Details</code>, summed as <code>UnitPrice * Quantity</code>.</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>Rank</th>
+            <th>Product</th>
+            <th>Total revenue</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{ var rank = 1; }
+        @foreach (var row in Model)
+        {
+            <tr>
+                <td>#@(rank++)</td>
+                <td>@row.Product</td>
+                <td>@row.Revenue.ToString("C0")</td>
+            </tr>
+        }
+    </tbody>
+</table>

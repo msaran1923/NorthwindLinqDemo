@@ -1,0 +1,42 @@
+@{
+    ViewData["Title"] = "Create Product (Dropdown Demo)";
+    var categories = ViewBag.Categories as List<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem>
+                     ?? new List<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem>();
+    var suppliers  = ViewBag.Suppliers  as List<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem>
+                     ?? new List<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem>();
+}
+
+<h1>11.5 — Dropdown list population</h1>
+<p class="muted">Both selects were populated by projecting straight into <code>SelectListItem</code> inside the LINQ query. No <code>foreach</code> in the controller.</p>
+
+<div class="form-card">
+    <form method="post" action="#">
+        <div class="form-row">
+            <div class="form-field">
+                <label>Product name</label>
+                <input type="text" name="productName" />
+            </div>
+            <div class="form-field">
+                <label>Category (@categories.Count items)</label>
+                <select name="categoryId">
+                    @foreach (var c in categories)
+                    {
+                        <option value="@c.Value">@c.Text</option>
+                    }
+                </select>
+            </div>
+            <div class="form-field">
+                <label>Supplier (@suppliers.Count items)</label>
+                <select name="supplierId">
+                    @foreach (var s in suppliers)
+                    {
+                        <option value="@s.Value">@s.Text</option>
+                    }
+                </select>
+            </div>
+        </div>
+        <button type="submit" disabled>Create (demo — POST not wired)</button>
+    </form>
+</div>
+
+<p class="muted">This view is intentionally read-only; the point of the demo is the dropdown projection, not the save path.</p>

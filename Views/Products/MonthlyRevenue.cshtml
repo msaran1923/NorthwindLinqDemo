@@ -1,0 +1,67 @@
+@model IEnumerable<MonthlyRevenueDto>
+@{
+    ViewData["Title"] = "Monthly Revenue";
+    var year = (int)(ViewData["Year"] ?? 1997);
+    var monthNames = new[] { "", "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+                                 "Jul", "Aug", "Sep", "Oct", "Nov", "Dec" };
+    decimal max = Model.Any() ? Model.Max(r => r.Revenue) : 1m;
+}
+
+<h1>11.8 — Time-series aggregation (monthly revenue)</h1>
+<p class="muted">
+    <code>GroupBy(new { Year, Month })</code> with <code>SelectMany</code> into <code>Order Details</code>
+    — all translated to a single SQL statement.
+</p>
+
+<div class="form-card">
+    <form method="get" asp-action="MonthlyRevenue">
+        <div class="form-row">
+            <div class="form-field">
+                <label>Year</label>
+                <select name="year">
+                    @foreach (var y in new[] { 1996, 1997, 1998 })
+                    {
+                        var sel = (y == year);
+                        <option value="@y" selected="@sel">@y</option>
+                    }
+                </select>
+            </div>
+            <div class="form-field">
+                <label>&nbsp;</label>
+                <button type="submit">Go</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+@if (!Model.Any())
+{
+    <p><em>No orders found for @year.</em></p>
+}
+else
+{
+    <table>
+        <thead>
+            <tr>
+                <th>Month</th>
+                <th>Orders</th>
+                <th>Revenue</th>
+                <th style="width:40%">Relative</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var row in Model)
+            {
+                var widthPct = (int)(row.Revenue / max * 100m);
+                <tr>
+                    <td><strong>@monthNames[row.Month] @row.Year</strong></td>
+                    <td>@row.Orders</td>
+                    <td>@row.Revenue.ToString("C0")</td>
+                    <td>
+                        <div style="background:#3b82f6;height:16px;border-radius:3px;width:@(widthPct)%"></div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

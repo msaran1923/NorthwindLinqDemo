@@ -1,0 +1,27 @@
+@model IEnumerable<CategoryWithProductsDto>
+@{
+    ViewData["Title"] = "Categories + Products (GroupJoin)";
+}
+
+<h1>5.3 — <code>GroupJoin</code></h1>
+<p class="muted">Each category with its products nested as a sub-collection — the LINQ equivalent of a SQL <code>LEFT JOIN</code> + aggregation.</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>Category</th>
+            <th>Count</th>
+            <th>Products</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var cat in Model)
+        {
+            <tr>
+                <td><strong>@cat.Category</strong></td>
+                <td>@cat.Count</td>
+                <td class="muted">@string.Join(", ", cat.Items)</td>
+            </tr>
+        }
+    </tbody>
+</table>

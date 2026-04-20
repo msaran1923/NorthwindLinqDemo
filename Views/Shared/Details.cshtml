@@ -1,0 +1,20 @@
+@model Product
+@{
+    ViewData["Title"] = Model.ProductName;
+}
+
+<h1>@Model.ProductName</h1>
+
+<table>
+    <tr><th>Product ID</th><td>@Model.ProductId</td></tr>
+    <tr><th>Category</th><td>@(Model.Category?.CategoryName ?? "—")</td></tr>
+    <tr><th>Supplier</th><td>@(Model.Supplier?.CompanyName ?? "—")</td></tr>
+    <tr><th>Quantity per unit</th><td>@Model.QuantityPerUnit</td></tr>
+    <tr><th>Unit price</th><td>@(Model.UnitPrice?.ToString("C2") ?? "—")</td></tr>
+    <tr><th>Units in stock</th><td>@Model.UnitsInStock</td></tr>
+    <tr><th>Units on order</th><td>@Model.UnitsOnOrder</td></tr>
+    <tr><th>Reorder level</th><td>@Model.ReorderLevel</td></tr>
+    <tr><th>Discontinued</th><td>@(Model.Discontinued ? "Yes" : "No")</td></tr>
+</table>
+
+<p><a asp-controller="Products" asp-action="List">← Back to list</a></p>

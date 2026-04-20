@@ -1,0 +1,24 @@
+@model IEnumerable<ProductNameDto>
+@{
+    ViewData["Title"] = "Names (Select Projection)";
+}
+
+<h1>4.2 — <code>Select</code> projection</h1>
+<p class="muted">
+    Each row is an anonymous-like DTO containing just two columns.
+    EF Core generates <code>SELECT ProductName, UnitPrice FROM Products</code> — no over-fetching.
+</p>
+<p class="muted">@Model.Count() row(s)</p>
+
+<table>
+    <thead><tr><th>Product Name</th><th>Unit Price</th></tr></thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.ProductName</td>
+                <td>@(p.UnitPrice?.ToString("C2") ?? "—")</td>
+            </tr>
+        }
+    </tbody>
+</table>

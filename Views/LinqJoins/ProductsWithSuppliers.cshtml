@@ -1,0 +1,45 @@
+@model IEnumerable<ProductSupplierDto>
+@{
+    var syntax = (string)(ViewData["Syntax"] ?? "method");
+    ViewData["Title"] = "Products + Suppliers (" + syntax + " syntax)";
+}
+
+<h1>5.2 — Explicit <code>Join</code> (@syntax syntax)</h1>
+<p class="muted">
+    Flat projection across <code>Products</code> and <code>Suppliers</code>.
+    EF Core generates a single <code>INNER JOIN</code> — no navigation properties needed.
+</p>
+<p>
+    Try the alternative:
+    @if (syntax == "method")
+    {
+        <a asp-action="ProductsWithSuppliers_Query">see the query-syntax version &rarr;</a>
+    }
+    else
+    {
+        <a asp-action="ProductsWithSuppliers_Method">see the method-syntax version &rarr;</a>
+    }
+</p>
+<p class="muted">@Model.Count() row(s)</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>Product</th>
+            <th>Supplier</th>
+            <th>Country</th>
+            <th>Price</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var row in Model)
+        {
+            <tr>
+                <td>@row.Product</td>
+                <td>@row.Supplier</td>
+                <td>@row.Country</td>
+                <td>@(row.Price?.ToString("C2") ?? "—")</td>
+            </tr>
+        }
+    </tbody>
+</table>

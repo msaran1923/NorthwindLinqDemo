@@ -1,0 +1,15 @@
+@model StatsDto
+@{
+    ViewData["Title"] = "Aggregation Stats";
+}
+
+<h1>4.5 — Aggregations</h1>
+<p class="muted">Five aggregate queries: <code>Count</code>, <code>Sum</code>, <code>Average</code>, <code>Max</code>, <code>Min</code>. Each is one SQL round-trip.</p>
+
+<div class="kpi-grid">
+    <div class="kpi-card"><h3>Count</h3><div class="value">@Model.Count</div></div>
+    <div class="kpi-card"><h3>Total inventory value</h3><div class="value">@Model.TotalValue.ToString("C0")</div></div>
+    <div class="kpi-card"><h3>Average price</h3><div class="value">@Model.AveragePrice.ToString("C2")</div></div>
+    <div class="kpi-card"><h3>Max price</h3><div class="value">@(Model.MaxPrice?.ToString("C2") ?? "—")</div></div>
+    <div class="kpi-card"><h3>Min price</h3><div class="value">@(Model.MinPrice?.ToString("C2") ?? "—")</div></div>
+</div>

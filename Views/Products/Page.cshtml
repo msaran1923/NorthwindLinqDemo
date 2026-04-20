@@ -1,0 +1,62 @@
+@model PagedResult<ProductCardViewModel>
+@{
+    ViewData["Title"] = "Paged List";
+}
+
+<h1>11.4 — Pagination with total count</h1>
+<p class="muted">
+    Showing page <strong>@Model.Page</strong> of <strong>@Model.TotalPages</strong>
+    — <strong>@Model.TotalCount</strong> total products, <strong>@Model.PageSize</strong> per page.
+</p>
+
+<table>
+    <thead><tr><th>#</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th></tr></thead>
+    <tbody>
+        @foreach (var p in Model.Items)
+        {
+            <tr>
+                <td>@p.ProductId</td>
+                <td>@p.Name</td>
+                <td>@p.Category</td>
+                <td>@p.Price.ToString("C2")</td>
+                <td>@p.Stock</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div class="pager">
+    @if (Model.HasPrevious)
+    {
+        <a asp-action="Page" asp-route-page="1" asp-route-pageSize="@Model.PageSize">« First</a>
+        <a asp-action="Page" asp-route-page="@(Model.Page - 1)" asp-route-pageSize="@Model.PageSize">‹ Prev</a>
+    }
+    else
+    {
+        <span class="disabled">« First</span>
+        <span class="disabled">‹ Prev</span>
+    }
+
+    @for (int p = Math.Max(1, Model.Page - 2); p <= Math.Min(Model.TotalPages, Model.Page + 2); p++)
+    {
+        if (p == Model.Page)
+        {
+            <span class="current">@p</span>
+        }
+        else
+        {
+            <a asp-action="Page" asp-route-page="@p" asp-route-pageSize="@Model.PageSize">@p</a>
+        }
+    }
+
+    @if (Model.HasNext)
+    {
+        <a asp-action="Page" asp-route-page="@(Model.Page + 1)" asp-route-pageSize="@Model.PageSize">Next ›</a>
+        <a asp-action="Page" asp-route-page="@Model.TotalPages"  asp-route-pageSize="@Model.PageSize">Last »</a>
+    }
+    else
+    {
+        <span class="disabled">Next ›</span>
+        <span class="disabled">Last »</span>
+    }
+</div>

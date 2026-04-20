@@ -1,0 +1,71 @@
+@model IEnumerable<ProductIdNamePriceDto>
+@{
+    ViewData["Title"] = "Products by ID (IN clause)";
+    var idsStr = (string)(ViewData["Ids"] ?? "");
+}
+
+<h1>11.6 — Filtering by a list (<code>IN (…)</code>)</h1>
+<p class="muted">
+    <code>ids.Contains(p.ProductId)</code> is translated by EF Core to
+    <code>WHERE [p].[ProductID] IN (&#64;id0, &#64;id1, ...)</code> — one SQL round-trip.
+</p>
+
+<div class="form-card">
+    <form method="get" asp-action="ByIds">
+        <div class="form-row">
+            <div class="form-field">
+                <label>Product IDs (comma-separated)</label>
+                <input type="text" id="idsInput" placeholder="1, 2, 3, 10" value="@idsStr" />
+                <small class="muted">Try: 1, 2, 3, 10, 24</small>
+            </div>
+            <div class="form-field">
+                <label>&nbsp;</label>
+                <button type="submit">Load</button>
+            </div>
+        </div>
+        <div id="hiddenIds"></div>
+    </form>
+</div>
+
+<p class="muted">@Model.Count() row(s) returned.</p>
+
+@if (Model.Any())
+{
+    <table>
+        <thead>
+            <tr><th>ID</th><th>Product</th><th>Unit Price</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model)
+            {
+                <tr>
+                    <td>@p.ProductId</td>
+                    <td><a asp-action="Details" asp-route-id="@p.ProductId">@p.ProductName</a></td>
+                    <td>@(p.UnitPrice?.ToString("C2") ?? "—")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@section Scripts {
+    <script>
+        // Turn the comma-separated list into the ?ids=1&ids=2&ids=3 form expected by ByIds(int[] ids).
+        (function () {
+            const form  = document.querySelector('form');
+            const input = document.getElementById('idsInput');
+            const slot  = document.getElementById('hiddenIds');
+            form.addEventListener('submit', e => {
+                slot.innerHTML = '';
+                input.value.split(/[,\s]+/).filter(s => /^\d+$/.test(s)).forEach(id => {
+                    const h = document.createElement('input');
+                    h.type = 'hidden';
+                    h.name = 'ids';
+                    h.value = id;
+                    slot.appendChild(h);
+                });
+                input.disabled = true;   // prevent the raw text from being submitted as ?idsInput=
+            });
+        })();
+    </script>
+}

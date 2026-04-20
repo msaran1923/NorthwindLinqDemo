@@ -1,0 +1,34 @@
+## Build output
+bin/
+obj/
+out/
+*.user
+*.suo
+
+## VS / Rider / VS Code
+.vs/
+.vscode/
+.idea/
+
+## Rider
+*.sln.iml
+
+## macOS
+.DS_Store
+
+## SQL Server local files
+*.mdf
+*.ldf
+
+## NuGet
+*.nupkg
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+## ASP.NET
+wwwroot/lib/
+
+## Logs
+*.log
+logs/

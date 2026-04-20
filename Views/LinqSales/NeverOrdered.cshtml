@@ -1,0 +1,30 @@
+@model IEnumerable<ProductIdNameDto>
+@{
+    ViewData["Title"] = "Never Ordered";
+}
+
+<h1>6.3 — Products Never Ordered</h1>
+<p class="muted">
+    <code>Where(p =&gt; !p.OrderDetails.Any())</code> — EF Core translates to <code>WHERE NOT EXISTS(...)</code>.
+</p>
+<p class="muted">@Model.Count() product(s) never appeared in any order.</p>
+
+@if (Model.Any())
+{
+    <table>
+        <thead><tr><th>#</th><th>Product</th></tr></thead>
+        <tbody>
+            @foreach (var p in Model)
+            {
+                <tr>
+                    <td>@p.ProductId</td>
+                    <td><a asp-controller="Products" asp-action="Details" asp-route-id="@p.ProductId">@p.ProductName</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p><em>Every product has been ordered at least once.</em></p>
+}

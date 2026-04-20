@@ -1,0 +1,25 @@
+@model IEnumerable<ProductCardViewModel>
+@{
+    ViewData["Title"] = "Top Sellers";
+}
+
+<h1>Part 9 — Top Sellers (Capstone)</h1>
+<p class="muted">
+    Filter + projection into a ViewModel + sort + Take(5), all translated to a single SQL round-trip.
+    Compare this action's code to the raw SQL it generates in the console.
+</p>
+
+<table>
+    <thead><tr><th>Name</th><th>Category</th><th>Price</th><th>Stock</th></tr></thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.Name</td>
+                <td>@p.Category</td>
+                <td>@p.Price.ToString("C2")</td>
+                <td>@p.Stock</td>
+            </tr>
+        }
+    </tbody>
+</table>

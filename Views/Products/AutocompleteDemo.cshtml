@@ -1,0 +1,75 @@
+@{
+    ViewData["Title"] = "Autocomplete Demo";
+}
+
+<h1>11.10 — Autocomplete / typeahead</h1>
+<p class="muted">
+    The input below fires a <code>fetch()</code> against the JSON endpoint
+    <a asp-action="Autocomplete" asp-route-q="ch"><code>GET /Products/Autocomplete?q=…</code></a>
+    on every keystroke (after the 2nd character), then renders up to 10 prefix matches.
+</p>
+
+<div class="form-card">
+    <div class="form-field">
+        <label for="tp">Start typing a product name</label>
+        <input type="text" id="tp" placeholder="e.g. ch, mi, to" autocomplete="off" />
+    </div>
+    <ul id="suggestions" style="list-style:none;padding:0;margin:0.8rem 0 0;"></ul>
+    <p class="muted" id="statusLine" style="margin-top:.8rem;">Idle — waiting for input.</p>
+</div>
+
+<h2>How it works</h2>
+<pre><code>// Server action (this project):
+public async Task&lt;IActionResult&gt; Autocomplete(string? q)
+{
+    if (string.IsNullOrWhiteSpace(q) || q.Length &lt; 2)
+        return Json(Array.Empty&lt;object&gt;());
+
+    var suggestions = await db.Products
+        .AsNoTracking()
+        .Where(p =&gt; p.ProductName.StartsWith(q))
+        .OrderBy(p =&gt; p.ProductName)
+        .Take(10)
+        .Select(p =&gt; new { id = p.ProductId, label = p.ProductName })
+        .ToListAsync();
+
+    return Json(suggestions);
+}</code></pre>
+
+@section Scripts {
+    <script>
+        (function () {
+            const input   = document.getElementById('tp');
+            const out     = document.getElementById('suggestions');
+            const status  = document.getElementById('statusLine');
+            let   timer   = null;
+
+            input.addEventListener('input', () => {
+                const q = input.value.trim();
+                clearTimeout(timer);
+
+                if (q.length < 2) {
+                    out.innerHTML = '';
+                    status.textContent = 'Type at least 2 characters…';
+                    return;
+                }
+
+                // Debounce so we don't fire on every keystroke during rapid typing.
+                timer = setTimeout(async () => {
+                    status.textContent = 'Fetching /Products/Autocomplete?q=' + q + ' …';
+                    try {
+                        const res  = await fetch('/Products/Autocomplete?q=' + encodeURIComponent(q));
+                        const data = await res.json();
+                        out.innerHTML = data.map(item =>
+                            `<li style="padding:.3rem .6rem;border-bottom:1px solid #e2e8f0;">
+                                <a href="/Products/Details/${item.id}">${item.label}</a>
+                             </li>`).join('');
+                        status.textContent = data.length + ' result(s).';
+                    } catch (e) {
+                        status.textContent = 'Error: ' + e.message;
+                    }
+                }, 120);
+            });
+        })();
+    </script>
+}

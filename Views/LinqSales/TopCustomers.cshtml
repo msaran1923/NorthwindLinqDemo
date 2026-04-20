@@ -1,0 +1,32 @@
+@model IEnumerable<TopCustomerDto>
+@{
+    ViewData["Title"] = "Top 10 Customers";
+}
+
+<h1>6.2 — Top 10 Customers by Spend</h1>
+<p class="muted">Grouped by customer; summed over every <code>OrderDetail</code> via <code>SelectMany</code>.</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>Rank</th>
+            <th>Customer</th>
+            <th>Country</th>
+            <th>Orders</th>
+            <th>Total spend</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{ var rank = 1; }
+        @foreach (var row in Model)
+        {
+            <tr>
+                <td>#@(rank++)</td>
+                <td>@row.Customer</td>
+                <td>@row.Country</td>
+                <td>@row.Orders</td>
+                <td>@row.Spend.ToString("C0")</td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,85 @@
+@model ExerciseResultVm
+@{
+    ViewData["Title"] = Model.QuestionNumber + " — Exercise";
+
+    // Extract the numeric part of QuestionNumber ("Q3" -> 3) for prev/next navigation.
+    int currentNum = int.Parse(Model.QuestionNumber.Substring(1));
+    int? prev = currentNum > 1  ? currentNum - 1 : null;
+    int? next = currentNum < 11 ? currentNum + 1 : null;
+}
+
+<p class="muted">
+    <a asp-action="Index">← All exercises</a>
+</p>
+
+<h1>Exercise @Model.QuestionNumber</h1>
+
+<div class="form-card" style="background:#eff6ff;border-left:4px solid #3b82f6;">
+    <h3 style="margin:0 0 .3rem;color:#1e3a5f;font-size:.85rem;text-transform:uppercase;letter-spacing:1px;">Question</h3>
+    <p style="margin:0;font-size:1rem;">@Model.Question</p>
+</div>
+
+<h2>LINQ solution</h2>
+<pre style="background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid #22c55e;border-radius:6px;padding:.85rem 1rem;overflow-x:auto;font-size:13px;line-height:1.5;"><code>@Model.Code</code></pre>
+
+<h2>Result</h2>
+
+@if (!string.IsNullOrEmpty(Model.Summary))
+{
+    <div class="kpi-card" style="max-width:420px;">
+        <h3>Answer</h3>
+        <div class="value">@Model.Summary</div>
+    </div>
+}
+
+@if (Model.Rows.Count == 0)
+{
+    <p><em>No rows returned.</em></p>
+}
+else
+{
+    <p class="muted">@Model.Rows.Count row(s).</p>
+    <table>
+        <thead>
+            <tr>
+                @foreach (var col in Model.Columns)
+                {
+                    <th>@col</th>
+                }
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var row in Model.Rows)
+            {
+                <tr>
+                    @foreach (var cell in row)
+                    {
+                        <td>@cell</td>
+                    }
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<div class="pager" style="margin-top:2rem;">
+    @if (prev is not null)
+    {
+        <a asp-action="@("Q" + prev)">‹ Q@prev</a>
+    }
+    else
+    {
+        <span class="disabled">‹ Prev</span>
+    }
+
+    <a asp-action="Index">All exercises</a>
+
+    @if (next is not null)
+    {
+        <a asp-action="@("Q" + next)">Q@next ›</a>
+    }
+    else
+    {
+        <span class="disabled">Next ›</span>
+    }
+</div>

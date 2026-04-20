@@ -1,0 +1,85 @@
+@{
+    string section = (ViewContext.RouteData.Values["controller"] ?? "Home").ToString()!;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — Northwind LINQ Demo (CENG 382)</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+<div class="shell">
+
+  <aside class="sidebar">
+    <h1><a asp-controller="Home" asp-action="Index">🎓 LINQ Demo</a></h1>
+    <p class="subtitle">CENG 382 — Northwind + EF Core 10</p>
+
+    <nav>
+      <h4>Part 4 — Core Operators</h4>
+      <ul>
+        <li><a asp-controller="LinqBasics" asp-action="Filtered">4.1 Where</a></li>
+        <li><a asp-controller="LinqBasics" asp-action="Names">4.2 Select</a></li>
+        <li><a asp-controller="LinqBasics" asp-action="Sorted">4.3 OrderBy / ThenBy</a></li>
+        <li><a asp-controller="LinqBasics" asp-action="Page">4.4 Skip / Take</a></li>
+        <li><a asp-controller="LinqBasics" asp-action="Stats">4.5 Aggregations</a></li>
+        <li><a asp-controller="LinqBasics" asp-action="ByCategory">4.6 GroupBy</a></li>
+        <li><a asp-controller="LinqBasics" asp-action="StockCheck">4.7 Any / All</a></li>
+        <li><a asp-controller="LinqBasics" asp-action="Find" asp-route-id="1">4.8 First / Single</a></li>
+      </ul>
+
+      <h4>Part 5 — Joins</h4>
+      <ul>
+        <li><a asp-controller="LinqJoins" asp-action="ProductsWithRelations">5.1 Include</a></li>
+        <li><a asp-controller="LinqJoins" asp-action="ProductsWithSuppliers_Method">5.2 Join (method)</a></li>
+        <li><a asp-controller="LinqJoins" asp-action="ProductsWithSuppliers_Query">5.2 Join (query)</a></li>
+        <li><a asp-controller="LinqJoins" asp-action="CategoriesWithProducts">5.3 GroupJoin</a></li>
+      </ul>
+
+      <h4>Part 6 — Sales Aggregations</h4>
+      <ul>
+        <li><a asp-controller="LinqSales" asp-action="TopProducts">6.1 Top 5 by revenue</a></li>
+        <li><a asp-controller="LinqSales" asp-action="TopCustomers">6.2 Top 10 customers</a></li>
+        <li><a asp-controller="LinqSales" asp-action="NeverOrdered">6.3 Never ordered</a></li>
+      </ul>
+
+      <h4>Part 9 — Capstone</h4>
+      <ul>
+        <li><a asp-controller="LinqEfCore" asp-action="TopSellers">Top Sellers</a></li>
+      </ul>
+
+      <h4>Part 10 — Exercises</h4>
+      <ul>
+        <li><a asp-controller="Exercises" asp-action="Index">All 11 exercises</a></li>
+      </ul>
+
+      <h4>Part 11 — Real-World Patterns</h4>
+      <ul>
+        <li><a asp-controller="Products" asp-action="Search">11.1 Dynamic filters</a></li>
+        <li><a asp-controller="Products" asp-action="SearchByName">11.2 Like search</a></li>
+        <li><a asp-controller="Products" asp-action="List">11.3 Dynamic sort</a></li>
+        <li><a asp-controller="Products" asp-action="Page">11.4 Paging</a></li>
+        <li><a asp-controller="Products" asp-action="Create">11.5 Dropdowns</a></li>
+        <li><a asp-controller="Products" asp-action="ByIds" asp-route-ids="1">11.6 IN clause</a></li>
+        <li><a asp-controller="Products" asp-action="RecentOrders">11.7 Date range</a></li>
+        <li><a asp-controller="Products" asp-action="MonthlyRevenue">11.8 Monthly revenue</a></li>
+        <li><a asp-controller="Products" asp-action="EmployeesWithTerritories">11.9 M-to-M</a></li>
+        <li><a asp-controller="Products" asp-action="AutocompleteDemo">11.10 Autocomplete</a></li>
+        <li><a asp-controller="Products" asp-action="Dashboard">11.11 Dashboard</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main class="content">
+    @RenderBody()
+    <footer>
+      <hr />
+      <p class="footer">Çankaya University — CENG 382 Web Development — .NET 10 / EF Core 10 / SQL Server Express</p>
+    </footer>
+  </main>
+
+</div>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

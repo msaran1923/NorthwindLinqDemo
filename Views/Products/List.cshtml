@@ -1,0 +1,37 @@
+@model IEnumerable<Product>
+@{
+    ViewData["Title"] = "Sortable List";
+    var sort = (string)(ViewData["Sort"] ?? "name");
+    var dir  = (string)(ViewData["Dir"]  ?? "asc");
+
+    string arrow(string col) =>
+        col == sort ? (dir == "asc" ? "▲" : "▼") : "";
+    string toggleDir(string col) =>
+        col == sort && dir == "asc" ? "desc" : "asc";
+}
+
+<h1>11.3 — Dynamic sorting by user-selected column</h1>
+<p class="muted">Click a column header to re-sort. Sort key whitelisted via a <code>switch</code> expression.</p>
+<p>Current sort: <code>@sort</code> @dir</p>
+
+<table>
+    <thead>
+        <tr>
+            <th class="sort-link"><a asp-action="List" asp-route-sort="name"  asp-route-dir="@toggleDir("name")">Name <span class="arrow">@arrow("name")</span></a></th>
+            <th>Category</th>
+            <th class="sort-link"><a asp-action="List" asp-route-sort="price" asp-route-dir="@toggleDir("price")">Price <span class="arrow">@arrow("price")</span></a></th>
+            <th class="sort-link"><a asp-action="List" asp-route-sort="stock" asp-route-dir="@toggleDir("stock")">Stock <span class="arrow">@arrow("stock")</span></a></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td><a asp-action="Details" asp-route-id="@p.ProductId">@p.ProductName</a></td>
+                <td>@(p.Category?.CategoryName ?? "—")</td>
+                <td>@(p.UnitPrice?.ToString("C2") ?? "—")</td>
+                <td>@p.UnitsInStock</td>
+            </tr>
+        }
+    </tbody>
+</table>

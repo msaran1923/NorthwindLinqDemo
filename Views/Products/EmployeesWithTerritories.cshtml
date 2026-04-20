@@ -1,0 +1,32 @@
+@model IEnumerable<EmployeeTerritoriesDto>
+@{
+    ViewData["Title"] = "Employees ↔ Territories";
+}
+
+<h1>11.9 — Many-to-many (Employees ↔ Territories)</h1>
+<p class="muted">
+    Each row was assembled through the skip-navigation <code>Employee.Territories</code>
+    (via the <code>EmployeeTerritories</code> junction table). Ordered by territory count desc.
+</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>Employee</th>
+            <th>Title</th>
+            <th>Count</th>
+            <th>Territories</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var row in Model)
+        {
+            <tr>
+                <td><strong>@row.Employee</strong></td>
+                <td>@row.Title</td>
+                <td><span class="badge">@row.Count</span></td>
+                <td class="muted">@string.Join(", ", row.Territories)</td>
+            </tr>
+        }
+    </tbody>
+</table>

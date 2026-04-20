@@ -1,0 +1,29 @@
+@model IEnumerable<CategoryStatDto>
+@{
+    ViewData["Title"] = "Products by Category";
+}
+
+<h1>4.6 — <code>GroupBy</code></h1>
+<p class="muted">One row per category, aggregating product count, avg price, and total stock. Ordered by avg price desc.</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>Category</th>
+            <th>Item count</th>
+            <th>Average price</th>
+            <th>Units in stock</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var row in Model)
+        {
+            <tr>
+                <td><strong>@row.Category</strong></td>
+                <td>@row.Items</td>
+                <td>@row.AvgPrice.ToString("C2")</td>
+                <td>@row.Stock</td>
+            </tr>
+        }
+    </tbody>
+</table>

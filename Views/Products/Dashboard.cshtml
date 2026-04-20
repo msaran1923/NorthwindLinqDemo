@@ -1,0 +1,34 @@
+@model DashboardVm
+@{
+    ViewData["Title"] = "Dashboard";
+    var anchor = (DateTime?)ViewBag.AnchorDate ?? DateTime.UtcNow;
+}
+
+<h1>11.11 — Dashboard KPIs</h1>
+<p class="muted">
+    "This month" is anchored to <strong>@anchor.ToString("MMMM yyyy")</strong>
+    (the month of the most recent seeded order). Each card is a single <code>*Async</code> aggregate call.
+</p>
+
+<div class="kpi-grid">
+    <div class="kpi-card">
+        <h3>Total products</h3>
+        <div class="value">@Model.TotalProducts</div>
+    </div>
+    <div class="kpi-card">
+        <h3>Total customers</h3>
+        <div class="value">@Model.TotalCustomers</div>
+    </div>
+    <div class="kpi-card">
+        <h3>Orders this month</h3>
+        <div class="value">@Model.OrdersThisMonth</div>
+    </div>
+    <div class="kpi-card">
+        <h3>Revenue this month</h3>
+        <div class="value">@Model.RevenueThisMonth.ToString("C0")</div>
+    </div>
+    <div class="kpi-card">
+        <h3>Low stock (&lt; 10)</h3>
+        <div class="value">@Model.LowStockCount</div>
+    </div>
+</div>
